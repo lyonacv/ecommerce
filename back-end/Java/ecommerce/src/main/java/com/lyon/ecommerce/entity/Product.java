@@ -1,22 +1,30 @@
 package com.lyon.ecommerce.entity;
 
+import jakarta.persistence.*;
 
- public class Product {
+@Entity
+public class Product {
 
+     @Id
+     @GeneratedValue(strategy = GenerationType.AUTO)
      private Long id;
      private String title;
      private String description;
      private Double price;
      private Integer quantite;
+     @ManyToOne
+     @JoinColumn(name = "category_id", referencedColumnName = "id")
      private Category category;
      private String image;
+     @ManyToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+     @JoinColumn(name = "rating_id", referencedColumnName = "id")
      private Rating rating;
 
      public String getTitle() {
          return title;
      }
 
-     public void setTitle(String name) {
+     public void setTitle(String title) {
          this.title = title;
      }
 

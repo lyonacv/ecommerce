@@ -1,4 +1,4 @@
 package com.lyon.ecommerce.record;
 
-public record Rating(Double rate, Integer count) {
+public record Rating(Long id, Double rate, Integer count) {
 }

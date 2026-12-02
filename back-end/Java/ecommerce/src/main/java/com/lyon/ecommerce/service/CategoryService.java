@@ -1,11 +1,14 @@
 package com.lyon.ecommerce.service;
 
 import com.lyon.ecommerce.beans.CategoryBean;
-import jakarta.annotation.PostConstruct;
+import com.lyon.ecommerce.entity.Category;
+import com.lyon.ecommerce.mapping.Mapper;
+import com.lyon.ecommerce.repository.CategoryRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.StreamSupport;
 
 /**
  * Class Category Service
@@ -13,30 +16,11 @@ import java.util.List;
 @Service
 public class CategoryService {
 
-   private final List<CategoryBean> categoryBeans = new ArrayList<>();
+   @Autowired
+   private CategoryRepository categoryRepository;
 
-   @PostConstruct
-   private void setCategories () {
-
-      CategoryBean category = new CategoryBean();
-      category.setId(1L);
-      category.setName("Drinks hot");
-      category.setDescription("");
-
-      CategoryBean category1 = new CategoryBean();
-      category1.setId(2L);
-      category1.setName("Fruits");
-      category1.setDescription("");
-
-      CategoryBean category2 = new CategoryBean();
-      category2.setId(3L);
-      category2.setName("Vegetables");
-      category2.setDescription("");
-
-      categoryBeans.add(category);
-      categoryBeans.add(category1);
-      categoryBeans.add(category2);
-   }
+   @Autowired
+   private Mapper<Category, CategoryBean> categoryEntityMapper;
 
    /**
     * Méthode pour retourner une category par id
@@ -44,11 +28,12 @@ public class CategoryService {
     * @return objet de type Category
     */
    public CategoryBean getCategoryById(Long id) {
-      return categoryBeans.stream().filter(p -> id.equals(p.getId())).findAny().orElse(null);
+      return categoryEntityMapper.toDo(categoryRepository.findById(id).orElse(null));
    }
 
    public List<CategoryBean> getCategoryBeans() {
-      return categoryBeans;
+      return StreamSupport.stream(categoryRepository.findAll().spliterator(), false)
+              .map(categoryEntityMapper::toDo).toList();
    }
 
    /**
@@ -56,21 +41,9 @@ public class CategoryService {
     * @param categoryBean category
     */
    public CategoryBean save(CategoryBean categoryBean) {
-      Long id = this.getCategoryBeans().size()+1L;
-      categoryBean.setId(id);
-      this.categoryBeans.add(categoryBean);
-      return categoryBean;
-   }
-
-   /**
-    * Méthode pour mettre à jour une categorie
-    * @param categoryBean category
-    * @return objet de type Categorie
-    */
-   public CategoryBean update(CategoryBean categoryBean) {
-      CategoryBean category = this.categoryBeans.stream().filter(p -> p.getId().equals(categoryBean.getId())).findAny().orElse(null);
-      int index = this.categoryBeans.indexOf(category);
-      this.categoryBeans.set(index,categoryBean);
+      Category category = categoryEntityMapper.doTo(categoryBean);
+      this.categoryRepository.save(category);
+      categoryBean.setId(category.getId());
       return categoryBean;
    }
 
@@ -79,6 +52,6 @@ public class CategoryService {
     * @param id identifiant du category
     */
    public void delete(Long id) {
-      this.categoryBeans.removeIf(c -> id.equals(c.getId()));
+      this.categoryRepository.deleteById(id);
    }
 }

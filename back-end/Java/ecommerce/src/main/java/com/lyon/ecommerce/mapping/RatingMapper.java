@@ -20,7 +20,7 @@ public class RatingMapper implements Mapper<RatingBean, Rating> {
     public Rating toDo(RatingBean ratingBean) {
         Rating rating = null;
         if( ratingBean != null ) {
-            rating = new Rating(ratingBean.getRate(), ratingBean.getCount());
+            rating = new Rating(ratingBean.getId(), ratingBean.getRate(), ratingBean.getCount());
         }
         return rating;
     }
@@ -34,6 +34,7 @@ public class RatingMapper implements Mapper<RatingBean, Rating> {
     public RatingBean doTo(Rating rating) {
         RatingBean ratingBean = new RatingBean();
         if (rating != null) {
+            ratingBean.setId(ratingBean.getId());
             ratingBean.setRate(rating.rate());
             ratingBean.setCount(rating.count());
         }

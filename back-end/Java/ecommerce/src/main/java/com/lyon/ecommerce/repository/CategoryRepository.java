@@ -1,9 +1,12 @@
 package com.lyon.ecommerce.repository;
 
 import com.lyon.ecommerce.entity.Category;
+import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 
-@Repository
-public class CategoryRepository  {
+import java.util.List;
 
+@Repository
+public interface CategoryRepository  extends CrudRepository<Category, Long> {
+    List<Category> findByName(String name);
 }

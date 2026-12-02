@@ -49,7 +49,7 @@ public class ProduitRest {
     @PutMapping("/product")
     public ResponseEntity<Product> updateProduct(@RequestBody Product product) {
         ProductBean productBean = productMapper.doTo(product);
-        Product po = productMapper.toDo(productService.update(productBean));
+        Product po = productMapper.toDo(productService.save(productBean));
         return new ResponseEntity<Product>(po, HttpStatus.OK);
     }
 

@@ -57,7 +57,7 @@ public class CategoryRest {
     @PutMapping("/category")
     public ResponseEntity<Category> updateProduct(@RequestBody Category category) {
         CategoryBean categoryBean = categoryMapper.doTo(category);
-        Category ca = categoryMapper.toDo(categoryService.update(categoryBean));
+        Category ca = categoryMapper.toDo(categoryService.save(categoryBean));
         return new ResponseEntity<Category>(ca, HttpStatus.OK);
     }
 

@@ -1,12 +1,26 @@
 package com.lyon.ecommerce.entity;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
+@Entity
 public class Category {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
     private String name;
 
     private String description;
+
+    @Override
+    public String toString() {
+        return String.format(
+                "Category[id=%d, name='%s', description='%s']",
+                id, name, description);
+    }
 
     public Long getId() {
         return id;
