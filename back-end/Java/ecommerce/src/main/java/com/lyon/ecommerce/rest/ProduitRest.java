@@ -12,6 +12,9 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Class Service REST Product
+ */
 @RestController
 @RequestMapping("/api")
 public class ProduitRest {
@@ -22,21 +25,28 @@ public class ProduitRest {
     @Autowired
     private ProductService productService;
 
+    /**
+     * Methode has to send the names product
+     * @return object of type String
+     */
     @GetMapping("/titles")
-    public String names(){
-        return productService.getProductBeans().stream().map(ProductBean::getTitle).collect(Collectors.joining(" , "));
+    public ResponseEntity<String> names(){
+        String name = productService.getProductBeans().stream().map(ProductBean::getTitle).collect(Collectors.joining(" , "));
+        return new ResponseEntity<>(name , HttpStatus.OK);
     }
 
     @GetMapping("/products")
-    public List<Product> getProducts() {
-        return productService.getProductBeans().stream().map(productMapper::toDo).toList();
+    public ResponseEntity<List<Product>> getProducts() {
+        List<Product> products = productService.getProductBeans().stream().map(productMapper::toDo).toList();
+        return new ResponseEntity<>(products, HttpStatus.OK);
     }
 
     @GetMapping("/product/{id}")
-    public Product getProduct(@PathVariable("id") Long id) {
-        return productService.getProductBeans().stream()
+    public ResponseEntity<Product> getProduct(@PathVariable("id") Long id) {
+        Product product = productService.getProductBeans().stream()
                 .filter(p -> p.getId().equals(id))
                 .map(productMapper::toDo).findAny().orElse(null);
+        return new ResponseEntity<>(product, HttpStatus.OK);
     }
 
     @PostMapping("/product")
@@ -57,6 +67,6 @@ public class ProduitRest {
     public ResponseEntity<Object> delete(@PathVariable("id") Long id) {
         productService.delete(id);
         String json = "{\"result\": \"Todo delete\"}";
-        return new ResponseEntity<Object>(json, HttpStatus.OK);
+        return new ResponseEntity<>(json, HttpStatus.OK);
     }
 }

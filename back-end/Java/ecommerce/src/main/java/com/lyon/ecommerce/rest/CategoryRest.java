@@ -15,6 +15,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/**
+ * Service REST category
+ */
 @RestController()
 @RequestMapping("/api")
 public class CategoryRest {
@@ -28,23 +31,29 @@ public class CategoryRest {
     private CategoryService categoryService;
 
     @GetMapping("/categories")
-    public List<Category> getCategories() {
-        return categoryService.getCategoryBeans().stream().map(categoryMapper::toDo).toList();
+    public ResponseEntity<List<Category>> getCategories() {
+        List<Category> categories = categoryService.getCategoryBeans().stream().map(categoryMapper::toDo).toList();
+        return new ResponseEntity<List<Category>>(categories, HttpStatus.OK);
     }
 
     @GetMapping("/category/{id}")
-    public Category getCategorieById(@PathVariable("id") Long id) {
-        return categoryService.getCategoryBeans().stream()
+    public ResponseEntity<Category> getCategorieById(@PathVariable("id") Long id) {
+        Category category = categoryService.getCategoryBeans().stream()
                 .filter(c -> id.compareTo(c.getId()) == 0)
                 .map(categoryMapper::toDo).findAny().orElse(null);
+        return new ResponseEntity<Category>(category,HttpStatus.OK);
     }
 
+    /**
+     * Methode has to sum total by category
+     * @return object of type Map
+     */
     @GetMapping("/totalProduitByCategory")
-    public Map<String, Integer> getTotalProduitByCategory() {
-        return productService.getProductBeans().stream()
+    public ResponseEntity<Map<String, Integer>> getTotalProduitByCategory() {
+        Map<String, Integer> products = productService.getProductBeans().stream()
                 .collect(Collectors.groupingBy(p-> p.getCategoryBean().getName(),
                         Collectors.summingInt(ProductBean::getQuantite)));
-
+        return new ResponseEntity<>(products, HttpStatus.OK);
     }
 
     @PostMapping("/category")
@@ -65,7 +74,7 @@ public class CategoryRest {
     public ResponseEntity<Object> deleteProduct(@PathVariable("id") Long id) {
         categoryService.delete(id);
         String json = "{\"result\": \"Todo delete\"}";
-        return new ResponseEntity<Object>(json, HttpStatus.OK);
+        return new ResponseEntity<Object>( json, HttpStatus.OK);
     }
 
 }
