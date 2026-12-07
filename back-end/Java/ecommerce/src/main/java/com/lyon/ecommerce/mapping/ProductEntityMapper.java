@@ -19,7 +19,7 @@ public class ProductEntityMapper implements Mapper<Product, ProductBean> {
     private Mapper <Category, CategoryBean> categoryEntityMapper;
 
     @Autowired
-    private Mapper <Rating, RatingBean> ratingRatingEntityMapper;
+    private Mapper <Rating, RatingBean> ratingEntityMapper;
 
     @Override
     public ProductBean toDo(Product product) {
@@ -32,7 +32,7 @@ public class ProductEntityMapper implements Mapper<Product, ProductBean> {
             productBean.setPrice(product.getPrice());
             productBean.setQuantite(product.getQuantite());
             productBean.setImage(product.getImage());
-            productBean.setRating(ratingRatingEntityMapper.toDo(product.getRating()));
+            productBean.setRating(ratingEntityMapper.toDo(product.getRating()));
         }
         return productBean;
     }
@@ -48,7 +48,7 @@ public class ProductEntityMapper implements Mapper<Product, ProductBean> {
             product.setQuantite(productBean.getQuantite());
             product.setPrice(productBean.getPrice());
             product.setImage(productBean.getImage());
-            product.setRating(ratingRatingEntityMapper.doTo(productBean.getRatingBean()));
+            product.setRating(ratingEntityMapper.doTo(productBean.getRatingBean()));
         }
         return product;
     }

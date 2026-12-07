@@ -32,7 +32,7 @@ public class CategoryRest {
         return categoryService.getCategoryBeans().stream().map(categoryMapper::toDo).toList();
     }
 
-    @GetMapping("/categorie/{id}")
+    @GetMapping("/category/{id}")
     public Category getCategorieById(@PathVariable("id") Long id) {
         return categoryService.getCategoryBeans().stream()
                 .filter(c -> id.compareTo(c.getId()) == 0)
@@ -51,7 +51,7 @@ public class CategoryRest {
     public ResponseEntity<Category> saveProduct(@RequestBody Category category) {
         CategoryBean categoryBean = categoryMapper.doTo(category);
         Category ca = categoryMapper.toDo(categoryService.save(categoryBean));
-        return new ResponseEntity<Category>(ca,HttpStatus.OK);
+        return new ResponseEntity<Category>(ca,HttpStatus.CREATED);
     }
 
     @PutMapping("/category")
@@ -62,7 +62,7 @@ public class CategoryRest {
     }
 
     @DeleteMapping("/category/{id}")
-    public ResponseEntity<Object> updateProduct(@PathVariable("id") Long id) {
+    public ResponseEntity<Object> deleteProduct(@PathVariable("id") Long id) {
         categoryService.delete(id);
         String json = "{\"result\": \"Todo delete\"}";
         return new ResponseEntity<Object>(json, HttpStatus.OK);

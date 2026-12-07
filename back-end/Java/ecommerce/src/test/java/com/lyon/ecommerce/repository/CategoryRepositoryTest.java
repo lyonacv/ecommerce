@@ -25,8 +25,9 @@ public class CategoryRepositoryTest {
         category.setName("Drinks hot");
         category.setDescription("tea, chocolat");
         entityManager.persist(category);
-        List<Category> findCategory = categoryRepository.findByName(category.getName());
-        assertThat(findCategory).extracting(Category::getName).containsOnly(category.getName());
+        List<Category> categories= categoryRepository.findByName(category.getName());
+        assertThat(categories).isNotEmpty();
+        assertThat(categories).extracting(Category::getName).containsOnly(category.getName());
     }
 
 

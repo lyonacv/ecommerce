@@ -28,7 +28,7 @@ public class CategoryService {
     * @return objet de type Category
     */
    public CategoryBean getCategoryById(Long id) {
-      return categoryEntityMapper.toDo(categoryRepository.findById(id).orElse(null));
+      return  categoryRepository.findById(id).map(categoryEntityMapper::toDo).orElse(null);
    }
 
    public List<CategoryBean> getCategoryBeans() {
